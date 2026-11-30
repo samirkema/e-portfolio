@@ -770,17 +770,18 @@ body {
   }
 }
 
-/* ── Homepage: portrait on the side of the intro ── */
-.hero-intro::after {
-  content: "";
-  display: block;
-  clear: both;
+/* ── Homepage: large portrait beside the intro ── */
+.hero-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 2.25rem;
+  align-items: start;
 }
 
 .hero-portrait {
-  float: right;
-  width: 210px;
-  margin: 0.25rem 0 1rem 1.75rem;
+  margin: 0;
+  position: sticky;
+  top: 80px;
 }
 
 .hero-portrait img {
@@ -800,10 +801,17 @@ body {
 }
 
 @media (max-width: 767px) {
+  .hero-intro {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
   .hero-portrait {
-    width: 38%;
-    max-width: 160px;
-    margin: 0.2rem 0 0.75rem 1rem;
+    position: static;
+    order: -1;
+  }
+  .hero-portrait img {
+    aspect-ratio: 4 / 5;
+    max-height: 460px;
   }
 }
 
