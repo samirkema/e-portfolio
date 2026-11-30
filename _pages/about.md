@@ -57,7 +57,7 @@ permalink: "/about/"
       <div class="timeline-content">
         <div class="timeline-title">Engineering Degree — Digital Sciences</div>
         <div class="timeline-subtitle">ENSEEIHT · INP Toulouse</div>
-        <div class="timeline-date">2024 – 2028 (in progress)</div>
+        <div class="timeline-date">2025 – 2028 (in progress)</div>
       </div>
     </div>
     <div class="timeline-item">
@@ -106,7 +106,7 @@ permalink: "/about/"
         <div class="timeline-connector"></div>
       </div>
       <div class="timeline-content">
-        <div class="timeline-title">Founder — Vaisseau Manga 237 (formerly OtakuShop &amp; Swap)</div>
+        <div class="timeline-title">Founder — Vaisseau Manga 237 (formerly OtakuShop)</div>
         <div class="timeline-subtitle">Freelance / Entrepreneurship</div>
         <div class="timeline-date">2020 – present</div>
         <div class="timeline-body">Co-founded a manga art business, grew it into a full blockchain-powered platform with NFTs, manga reading, community games and custom commissions.<br>Cofondation d'une activité d'art manga, devenue une plateforme complète reposant sur la blockchain, avec NFT, lecture de mangas, jeux communautaires et commandes personnalisées.<br>共同创办了一家漫画艺术工作室，并将其发展为基于区块链的完整平台，包含 NFT、漫画阅读、社区游戏和定制委托。<br><br>OtakuShop is now part of Vaisseau Mère 237 and becomes Vaisseau Manga 237, developed with Cameroonians: manga and webtoon, art direction, merch, covers, artistic services and art sales.<br>OtakuShop intègre Vaisseau Mère 237 et devient Vaisseau Manga 237, développé avec des Camerounais : manga et webtoon, direction artistique, merch, covers, prestations artistiques et vente d'art.<br>OtakuShop 并入 Vaisseau Mère 237，成为 Vaisseau Manga 237，与喀麦隆伙伴共同发展：漫画和 webtoon、艺术指导、周边、封面设计、艺术服务和艺术品销售。</div>
@@ -139,7 +139,7 @@ permalink: "/about/"
       <div class="timeline-content">
         <div class="timeline-title">Secretary — <a href="https://www.linkedin.com/company/geniusn7/" target="_blank" rel="noopener noreferrer" style="color:inherit;">Génius N7</a></div>
         <div class="timeline-subtitle">ENSEEIHT student association</div>
-        <div class="timeline-date">2024 – present</div>
+        <div class="timeline-date">2025 – present</div>
         <div class="timeline-body">Génius N7 is ENSEEIHT's entrepreneurship and innovation student association. As secretary, I help organise events, manage communications and support student entrepreneurs.<br>Génius N7 est l'association étudiante d'entrepreneuriat et d'innovation de l'ENSEEIHT. En tant que secrétaire, j'aide à organiser les événements, je gère la communication et j'accompagne les étudiants entrepreneurs.<br>Génius N7 是 ENSEEIHT 的创业与创新学生社团。作为秘书，我协助组织活动、负责宣传沟通，并支持学生创业者。</div>
       </div>
     </div>

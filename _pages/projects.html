@@ -3,23 +3,438 @@ layout: projects
 title: Projects
 permalink: "/projects/"
 ---
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/projects-showcase.css">
 
-<h1 style="font-size:1.5rem;font-weight:800;color:#111827;margin-bottom:0.4rem;">Projects</h1>
-<p style="font-size:0.85rem;color:#6b7280;margin-bottom:1.5rem;">Things I've built.</p>
+{%- capture spark -%}<svg class="spark" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1 Q10 8 17 9 Q10 10 9 17 Q8 10 1 9 Q8 8 9 1Z"/></svg>{%- endcapture -%}
 
-{% if site.projects.size == 0 %}
-<p>No entries yet.</p>
-{% else %}
-<div class="projects-grid">
-{% for project in site.projects %}
-<a href="{{ project.url | prepend:site.baseurl }}" class="project-card">
-  <div class="project-card-header">
-    <span class="project-card-title">{{ project.projectname }}</span>
-    <span class="project-card-status">{{ project.status }}</span>
+{%- capture laptop_back -%}
+<svg class="dev-frame back" viewBox="0 0 600 356" aria-hidden="true">
+  <rect class="body" x="60" y="8" width="480" height="310" rx="14" pathLength="1"/>
+  <path class="body" d="M14 318 H586 L576 346 Q573 352 564 352 H36 Q27 352 24 346 Z" pathLength="1"/>
+</svg>
+{%- endcapture -%}
+{%- capture laptop_front -%}
+<svg class="dev-frame" viewBox="0 0 600 356" aria-hidden="true">
+  <rect class="draw d2" x="74" y="22" width="452" height="282" rx="3" pathLength="1"/>
+  <path class="draw d3" d="M255 318 Q255 326 263 326 H337 Q345 326 345 318" pathLength="1"/>
+  <circle class="dot" cx="300" cy="15" r="2.4"/>
+</svg>
+{%- endcapture -%}
+
+{%- capture tablet_back -%}
+<svg class="dev-frame back" viewBox="0 0 420 560" aria-hidden="true">
+  <rect class="body" x="8" y="8" width="404" height="544" rx="34" pathLength="1"/>
+</svg>
+{%- endcapture -%}
+{%- capture tablet_front -%}
+<svg class="dev-frame" viewBox="0 0 420 560" aria-hidden="true">
+  <rect class="draw d2" x="24" y="36" width="372" height="488" rx="10" pathLength="1"/>
+  <path class="draw d3" d="M415 96 V140" pathLength="1"/>
+  <path class="draw d3" d="M415 152 V180" pathLength="1"/>
+  <path class="draw d3" d="M318 5 H362" pathLength="1"/>
+  <path class="draw d3" d="M178 539 H242" pathLength="1"/>
+  <circle class="dot" cx="210" cy="22" r="3"/>
+</svg>
+{%- endcapture -%}
+
+{%- capture phone_back -%}
+<svg class="dev-frame back" viewBox="0 0 200 410" aria-hidden="true">
+  <rect class="body" x="6" y="6" width="188" height="398" rx="32" pathLength="1"/>
+</svg>
+{%- endcapture -%}
+{%- capture phone_front -%}
+<svg class="dev-frame" viewBox="0 0 200 410" aria-hidden="true">
+  <rect class="draw d2" x="15" y="15" width="170" height="380" rx="24" pathLength="1"/>
+  <path class="draw d3" d="M197 110 V152" pathLength="1"/>
+  <path class="draw d3" d="M3 96 V114" pathLength="1"/>
+  <path class="draw d3" d="M3 126 V160" pathLength="1"/>
+</svg>
+{%- endcapture -%}
+
+<section class="showcase" aria-roledescription="carousel" aria-label="Projects">
+  <header class="showcase-head">
+    <h1>Projects</h1>
+    <p>Swipe, drag or use the arrows. Click a screen to open the project.</p>
+  </header>
+
+  <div class="sc-viewport">
+    <button class="sc-arrow sc-side prev" type="button" aria-label="Previous project">←</button>
+    <button class="sc-arrow sc-side next" type="button" aria-label="Next project">→</button>
+
+    <div class="sc-track" tabindex="0">
+
+      <!-- 1 · Vaisseau Manga 237 — tablet -->
+      <article class="sc-slide" data-slug="vaisseau-manga-237" aria-roledescription="slide" aria-label="1 of 5">
+        <div class="sc-stage">
+          <a class="dev dev--tablet" href="https://otakushop-vert.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open Vaisseau Manga 237">
+            <div class="dev-float" style="position:absolute;inset:0;">
+              {{ tablet_back }}
+              <div class="dev-screen"><img src="{{ site.baseurl }}/assets/img/projects/vaisseaumanga237.jpg" alt="Vaisseau Manga 237 home page" loading="lazy"></div>
+              {{ tablet_front }}
+            </div>
+            <span class="dev-cta">Open site ↗</span>
+          </a>
+          <span style="position:absolute;left:22%;top:12%;">{{ spark }}</span>
+          <span style="position:absolute;right:22%;top:30%;">{{ spark }}</span>
+          <span style="position:absolute;left:26%;bottom:22%;">{{ spark }}</span>
+        </div>
+        <div class="sc-info">
+          <p class="sc-kicker">Tablet · Live · since 2020</p>
+          <h2>Vaisseau Manga 237 <small>formerly OtakuShop</small></h2>
+          <p class="sc-desc">A manga studio and online reading platform: manga, webtoons and comics in streaming, NFT-unlocked chapters, art direction, merch, covers and art sales — built with a Cameroonian team.</p>
+          <p class="sc-desc alt">Studio manga et plateforme de lecture en ligne : mangas, webtoons et BD en streaming, chapitres débloqués par NFT, direction artistique, merch, covers et vente d'art — développé avec une équipe camerounaise.<br>漫画工作室与在线阅读平台：漫画、webtoon 和 BD 在线阅读，NFT 解锁章节，艺术指导、周边、封面设计和艺术品销售——与喀麦隆团队共同打造。</p>
+          <p class="sc-stack">Node.js · PostgreSQL · Supabase · Ethers.js · JWT</p>
+          <div class="sc-links">
+            <a class="primary" href="https://otakushop-vert.vercel.app" target="_blank" rel="noopener noreferrer">Visit site ↗</a>
+            <a href="{{ site.baseurl }}/projects/otakushop/">Project story</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 · COPLA — laptop + robot -->
+      <article class="sc-slide" data-slug="copla" aria-roledescription="slide" aria-label="2 of 5">
+        <div class="sc-stage">
+          <div class="dev-combo">
+            <a class="dev dev--laptop" href="https://samirkema.github.io/copla/" target="_blank" rel="noopener noreferrer" aria-label="Open COPLA">
+              <div class="dev-float" style="position:absolute;inset:0;">
+                {{ laptop_back }}
+                <div class="dev-screen">
+                  <div class="fit" data-w="1280" data-h="798">
+                    <iframe data-src="https://samirkema.github.io/copla/" title="COPLA website preview" tabindex="-1" loading="lazy"></iframe>
+                  </div>
+                </div>
+                {{ laptop_front }}
+              </div>
+              <span class="dev-cta">Open site ↗</span>
+            </a>
+            <div class="robot" aria-hidden="true">
+              <svg class="dev-frame" viewBox="0 0 160 276" style="position:static;">
+                <g class="bot">
+                  <path class="draw d2" d="M80 20 V38" pathLength="1"/>
+                  <circle class="draw d2" cx="80" cy="14" r="5" pathLength="1"/>
+                  <rect class="body" x="42" y="38" width="76" height="58" rx="18" pathLength="1"/>
+                  <g class="eyes"><circle class="dot" cx="66" cy="66" r="6"/><circle class="dot" cx="94" cy="66" r="6"/></g>
+                  <path class="draw d3" d="M70 82 Q80 89 90 82" pathLength="1"/>
+                  <path class="draw d2" d="M74 96 V106 M86 96 V106" pathLength="1"/>
+                  <rect class="body" x="36" y="106" width="88" height="96" rx="16" pathLength="1"/>
+                  <circle class="draw d3" cx="80" cy="140" r="10" pathLength="1"/>
+                  <path class="draw d3" d="M60 176 H100" pathLength="1"/>
+                  <path class="draw d2" d="M36 124 Q14 150 22 180" pathLength="1"/>
+                  <circle class="draw d3" cx="22" cy="187" r="6" pathLength="1"/>
+                  <g class="arm-wave">
+                    <path class="draw d2" d="M124 124 Q150 112 150 82" pathLength="1"/>
+                    <circle class="draw d3" cx="150" cy="75" r="6" pathLength="1"/>
+                  </g>
+                  <path class="draw d2" d="M60 202 V262 M100 202 V262" pathLength="1"/>
+                  <path class="body" d="M44 272 Q44 262 60 262 Q76 262 76 272 Z" pathLength="1"/>
+                  <path class="body" d="M84 272 Q84 262 100 262 Q116 262 116 272 Z" pathLength="1"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <span style="position:absolute;left:6%;top:8%;">{{ spark }}</span>
+          <span style="position:absolute;right:6%;top:6%;">{{ spark }}</span>
+          <span style="position:absolute;left:3%;bottom:30%;">{{ spark }}</span>
+        </div>
+        <div class="sc-info">
+          <p class="sc-kicker">Laptop + robot · Upcoming</p>
+          <h2>COPLA</h2>
+          <p class="sc-desc">A future lab for autonomous robots and AI applied to cinema — bringing robotics and machine intelligence onto film sets.</p>
+          <p class="sc-desc alt">Projet futur de laboratoire de robots autonomes et d'IA pour le cinéma — faire entrer la robotique et l'intelligence artificielle sur les plateaux de tournage.<br>未来的自主机器人与 AI 电影实验室——将机器人技术和人工智能带入电影拍摄现场。</p>
+          <p class="sc-stack">Robotics · AI · Cinema</p>
+          <div class="sc-links">
+            <a class="primary" href="https://samirkema.github.io/copla/" target="_blank" rel="noopener noreferrer">Visit site ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 · HowMany — phones -->
+      <article class="sc-slide" data-slug="howmany" aria-roledescription="slide" aria-label="3 of 5">
+        <div class="sc-stage">
+          <a class="phones" href="{{ site.baseurl }}/projects/howmany/" aria-label="Open HowMany project page" style="text-decoration:none;">
+            <span class="dev dev--phone">
+              <span class="dev-float" style="position:absolute;inset:0;display:block;">
+                {{ phone_back }}
+                <span class="dev-screen" style="display:block;">
+                  <span class="fit" data-w="390" data-h="844" style="display:block;">
+                    <span class="mk mk-app" style="display:block;">
+                      <span class="profile" style="display:block;"><span class="av" style="display:block;"></span><span class="n" style="display:block;">Samir</span><span class="s" style="display:block;">Taipei · 128 experiences</span></span>
+                      <span class="stats" style="display:flex;"><span style="display:block;font-size:13px;color:#9aa0aa;"><strong>128</strong>notes</span><span style="display:block;font-size:13px;color:#9aa0aa;"><strong>42</strong>friends</span><span style="display:block;font-size:13px;color:#9aa0aa;"><strong>4.3</strong>avg ★</span></span>
+                      <span class="card" style="display:block;"><span class="cat">🍜</span><span class="t" style="display:block;">Beef noodles, Yongkang St.</span><span class="stars">★★★★★</span><span class="photo" style="display:block;background:linear-gradient(135deg,#c2410c,#fbbf24);"></span></span>
+                      <span class="card" style="display:block;"><span class="cat">✈️</span><span class="t" style="display:block;">Weekend in Kyoto</span><span class="stars">★★★★☆</span></span>
+                    </span>
+                  </span>
+                </span>
+                {{ phone_front }}
+                <span class="notch"></span>
+              </span>
+            </span>
+            <span class="dev dev--phone">
+              <span class="dev-float" style="position:absolute;inset:0;display:block;">
+                {{ phone_back }}
+                <span class="dev-screen" style="display:block;">
+                  <span class="fit" data-w="390" data-h="844" style="display:block;">
+                    <span class="mk mk-app" style="display:block;">
+                      <span class="bar" style="display:flex;"><span class="logo">How<span>Many</span></span><span style="font-size:26px;">＋</span></span>
+                      <span class="tabs" style="display:flex;"><b class="on">Friends</b><b>Global</b><b>Mine</b></span>
+                      <span class="card" style="display:block;"><span class="who" style="display:flex;"><i style="background:#7a5cff;"></i>Léa · 2h</span><span class="cat">🎬</span><span class="t" style="display:block;">Dune: Part Two</span><span class="stars">★★★★★</span><span class="crit" style="display:flex;"><span>Visuals 10</span><span>Sound 9</span><span>Story 8</span></span></span>
+                      <span class="card" style="display:block;"><span class="who" style="display:flex;"><i style="background:#22c55e;"></i>Yu-Ting · 5h</span><span class="cat">🍣</span><span class="t" style="display:block;">Sushi omakase</span><span class="stars">★★★★☆</span><span class="photo" style="display:block;background:linear-gradient(135deg,#0ea5e9,#f472b6);"></span></span>
+                      <span class="card" style="display:block;"><span class="who" style="display:flex;"><i style="background:#ff6a1a;"></i>Tom · 1d</span><span class="cat">🎵</span><span class="t" style="display:block;">Concert — Paris</span><span class="stars">★★★☆☆</span></span>
+                    </span>
+                  </span>
+                </span>
+                {{ phone_front }}
+                <span class="notch"></span>
+              </span>
+            </span>
+            <span class="dev-cta" style="left:55%;">See project →</span>
+          </a>
+          <span style="position:absolute;left:24%;top:14%;">{{ spark }}</span>
+          <span style="position:absolute;right:24%;top:8%;">{{ spark }}</span>
+          <span style="position:absolute;right:26%;bottom:26%;">{{ spark }}</span>
+        </div>
+        <div class="sc-info">
+          <p class="sc-kicker">Phones · Mobile &amp; web app</p>
+          <h2>HowMany <small>experiences</small></h2>
+          <p class="sc-desc">A mobile and web app to rate and share your experiences — films, restaurants, travel, music — with your friends: overall rating, custom criteria, photos and per-post visibility.</p>
+          <p class="sc-desc alt">Application mobile et web pour noter et partager vos expériences — films, restaurants, voyages, musique — avec vos amis : note globale, critères personnalisés, photos et visibilité par publication.<br>一款手机和网页应用，可与朋友评分并分享体验（电影、餐厅、旅行、音乐）：总评分、自定义标准、照片以及每条内容的可见性设置。</p>
+          <p class="sc-stack">React Native · Expo · TypeScript · Node.js · PostgreSQL</p>
+          <div class="sc-links">
+            <a class="primary" href="{{ site.baseurl }}/projects/howmany/">Project page →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 · fakenewstrackingbase — laptop -->
+      <article class="sc-slide" data-slug="fakenewstrackingbase" aria-roledescription="slide" aria-label="4 of 5">
+        <div class="sc-stage">
+          <a class="dev dev--laptop" href="https://fake-news-trading.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open fakenewstrackingbase">
+            <div class="dev-float" style="position:absolute;inset:0;">
+              {{ laptop_back }}
+              <div class="dev-screen"><img src="{{ site.baseurl }}/assets/img/projects/fakenews.jpg" alt="fakenewstrackingbase topics page" loading="lazy"></div>
+              {{ laptop_front }}
+            </div>
+            <span class="dev-cta">Open site ↗</span>
+          </a>
+          <span style="position:absolute;left:5%;top:10%;">{{ spark }}</span>
+          <span style="position:absolute;right:5%;top:22%;">{{ spark }}</span>
+          <span style="position:absolute;right:8%;bottom:20%;">{{ spark }}</span>
+        </div>
+        <div class="sc-info">
+          <p class="sc-kicker">Laptop · Research project</p>
+          <h2>fakenewstrackingbase</h2>
+          <p class="sc-desc">The Wikipedia of fake news. A non-commercial research project that collects public articles and posts twice a week, gives each a suspicion score from 0 to 100 using LLMs and machine learning, and explains with sources why a piece looks misleading — with a focus on misinformation that moves financial markets.</p>
+          <p class="sc-desc alt">Le Wikipédia des fake news. Projet de recherche non commercial qui collecte deux fois par semaine des articles et posts publics, leur attribue un score de suspicion de 0 à 100 grâce aux LLM et au machine learning, et explique, sources à l'appui, pourquoi un contenu paraît trompeur — en particulier la désinformation qui touche les marchés financiers.<br>假新闻的维基百科。一个非商业研究项目：每周两次收集公开文章和帖子，利用大语言模型和机器学习为每条内容打出 0 到 100 的可疑度评分，并附上来源解释其为何具有误导性——重点关注影响金融市场的虚假信息。</p>
+          <p class="sc-stack">Python · FastAPI · PostgreSQL / Supabase · Claude API · spaCy · GitHub Actions</p>
+          <div class="sc-links">
+            <a class="primary" href="https://fake-news-trading.vercel.app" target="_blank" rel="noopener noreferrer">Visit site ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 · Academic projects — laptop with project browser -->
+      <article class="sc-slide" data-slug="academic" aria-roledescription="slide" aria-label="5 of 5">
+        <div class="sc-stage">
+          <a class="dev dev--laptop" href="{{ site.baseurl }}/projects/school-projects/" aria-label="Open the list of academic projects">
+            <div class="dev-float" style="position:absolute;inset:0;">
+              {{ laptop_back }}
+              <div class="dev-screen">
+                <div class="fit" data-w="1280" data-h="798">
+                  <div class="mk mk-ide">
+                    <div class="side">
+                      <h4>ENSEEIHT</h4>
+                      <p class="on">📁 Projects</p>
+                      <p>📁 Semester 1</p>
+                      <p>📁 Semester 2</p>
+                      <p>📄 Reports</p>
+                    </div>
+                    <div class="main">
+                      <h3>Academic projects</h3>
+                      <div class="sub">Engineering coursework · 2025 – 2028</div>
+                      <div class="grid">
+                        <div class="tile"><span class="lang" style="background:#f89820;">Java</span><div class="nm">ManagEat</div><code>class Restaurant implements Mesurable</code></div>
+                        <div class="tile"><span class="lang" style="background:#f89820;">Java</span><div class="nm">Matchstick game</div><code>joueur.getStrategie().choisir(jeu)</code></div>
+                        <div class="tile"><span class="lang" style="background:#7dd3fc;">Ada</span><div class="nm">Routing algorithms</div><code>procedure Routeur_LL is</code></div>
+                        <div class="tile"><span class="lang" style="background:#a5b4fc;">C</span><div class="nm">Grid pathfinding</div><code>dijkstra(grille, source, &amp;chemin);</code></div>
+                        <div class="tile"><span class="lang" style="background:#a5b4fc;">C</span><div class="nm">Minishell</div><code>pid = fork(); execvp(cmd[0], cmd);</code></div>
+                        <div class="tile"><span class="lang" style="background:#86efac;">MATLAB</span><div class="nm">Signal &amp; telecom</div><code>y = filter(b, a, x);</code></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {{ laptop_front }}
+            </div>
+            <span class="dev-cta">See the list →</span>
+          </a>
+          <span style="position:absolute;left:5%;top:16%;">{{ spark }}</span>
+          <span style="position:absolute;right:6%;top:8%;">{{ spark }}</span>
+          <span style="position:absolute;left:8%;bottom:18%;">{{ spark }}</span>
+        </div>
+        <div class="sc-info">
+          <p class="sc-kicker">Laptop · Coursework</p>
+          <h2>Academic projects</h2>
+          <p class="sc-desc">Projects completed during my engineering studies at ENSEEIHT — object-oriented design in Java, algorithms in Ada, systems programming in C, networks and signal processing.</p>
+          <p class="sc-desc alt">Projets réalisés pendant mes études d'ingénieur à l'ENSEEIHT — conception objet en Java, algorithmique en Ada, programmation système en C, réseaux et traitement du signal.<br>在 ENSEEIHT 工程师学习期间完成的项目——Java 面向对象设计、Ada 算法、C 系统编程、网络与信号处理。</p>
+          <p class="sc-stack">Java · C · Ada · MATLAB · Linux · Cisco Packet Tracer</p>
+          <div class="sc-links">
+            <a class="primary" href="{{ site.baseurl }}/projects/school-projects/">See all projects →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
   </div>
-  <p class="project-card-desc">{{ project.description }}{% if project.description_fr %}<br>{{ project.description_fr }}<br>{{ project.description_zh }}{% endif %}</p>
-  <p class="project-card-stack">{{ project.techstack }}</p>
-</a>
-{% endfor %}
-</div>
-{% endif %}
+
+  <div class="sc-controls">
+    <button class="sc-arrow prev" type="button" aria-label="Previous project">←</button>
+    <div class="sc-dots" role="tablist" aria-label="Choose a project"></div>
+    <span class="sc-count" aria-live="polite">01 / 05</span>
+    <button class="sc-arrow next" type="button" aria-label="Next project">→</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('.showcase');
+  if (!root) return;
+  var track = root.querySelector('.sc-track');
+  var slides = Array.prototype.slice.call(track.querySelectorAll('.sc-slide'));
+  var dotsBox = root.querySelector('.sc-dots');
+  var count = root.querySelector('.sc-count');
+  var prevs = root.querySelectorAll('.prev');
+  var nexts = root.querySelectorAll('.next');
+  var current = -1;
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+  // Scale fixed-size content (iframes, mockups) to the screen it sits in.
+  function fitAll() {
+    root.querySelectorAll('.fit').forEach(function (el) {
+      var box = el.parentElement;
+      var w = +el.dataset.w;
+      var s = box.clientWidth / w;
+      if (!s) return;
+      el.style.width = w + 'px';
+      el.style.height = (box.clientHeight / s) + 'px';
+      el.style.transform = 'scale(' + s + ')';
+    });
+  }
+
+  // The track takes the height of the visible slide, so the controls sit right under it
+  function fitHeight() {
+    if (current < 0) return;
+    track.style.height = slides[current].offsetHeight + 'px';
+  }
+
+  function loadFrames(i) {
+    [i - 1, i, i + 1].forEach(function (k) {
+      if (!slides[k]) return;
+      slides[k].querySelectorAll('iframe[data-src]').forEach(function (f) {
+        f.src = f.dataset.src;
+        f.removeAttribute('data-src');
+      });
+    });
+  }
+
+  slides.forEach(function (s, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', s.querySelector('h2').firstChild.textContent.trim());
+    b.addEventListener('click', function () { go(i); });
+    dotsBox.appendChild(b);
+  });
+  var dots = dotsBox.querySelectorAll('button');
+
+  function setActive(i) {
+    if (i === current) return;
+    current = i;
+    slides.forEach(function (s, k) {
+      s.classList.toggle('is-active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+      s.querySelectorAll('a, button, iframe').forEach(function (el) {
+        if (k === i) el.removeAttribute('tabindex'); else el.setAttribute('tabindex', '-1');
+      });
+      s.querySelectorAll('iframe').forEach(function (el) { el.setAttribute('tabindex', '-1'); });
+    });
+    dots.forEach(function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    count.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+    prevs.forEach(function (b) { b.disabled = i === 0; });
+    nexts.forEach(function (b) { b.disabled = i === slides.length - 1; });
+    loadFrames(i);
+    fitHeight();
+    if (history.replaceState) history.replaceState(null, '', '#' + slides[i].dataset.slug);
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+    setActive(i);
+  }
+
+  prevs.forEach(function (b) { b.addEventListener('click', function () { go(current - 1); }); });
+  nexts.forEach(function (b) { b.addEventListener('click', function () { go(current + 1); }); });
+
+  // Which slide is centred after a swipe / trackpad scroll
+  var t;
+  track.addEventListener('scroll', function () {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      setActive(Math.max(0, Math.min(slides.length - 1, i)));
+    }, 80);
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (e) {
+    if (/input|textarea|select/i.test((e.target.tagName || ''))) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+  });
+
+  // Mouse drag (touch already scrolls natively)
+  var drag = null, moved = false;
+  track.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, start: current };
+    moved = false;
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) > 6) { moved = true; track.classList.add('is-dragging'); }
+    if (moved) track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, start = drag.start;
+    drag = null;
+    if (!moved) return;
+    track.classList.remove('is-dragging');
+    var target = Math.abs(dx) > track.clientWidth * 0.12 ? start + (dx < 0 ? 1 : -1) : start;
+    current = -1;
+    go(target);
+  });
+  // A drag must not count as a click on the screen link
+  track.addEventListener('click', function (e) {
+    if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+  }, true);
+  track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  window.addEventListener('resize', function () {
+    fitAll();
+    fitHeight();
+    track.scrollLeft = current * track.clientWidth;
+  });
+
+  // Start on the slide named in the URL hash, if any
+  var start = 0;
+  if (location.hash) {
+    slides.forEach(function (s, i) { if ('#' + s.dataset.slug === location.hash) start = i; });
+  }
+  fitAll();
+  track.scrollLeft = start * track.clientWidth;
+  setActive(start);
+  // Re-fit once fonts and images have settled
+  window.addEventListener('load', function () { fitAll(); fitHeight(); });
+})();
+</script>
