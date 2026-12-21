@@ -75,155 +75,114 @@ category: projet
 })();
 </script>
 
-*Our final presentation, slide by slide: the research behind self-modelling robots, how our arm learns its body, the maths behind the fit and the motion planning, our results and what we ran into.*  
-*Notre présentation finale, slide par slide : la recherche sur les robots qui se modélisent eux-mêmes, comment notre bras apprend son corps, les maths derrière l'ajustement et la planification de mouvement, nos résultats et les difficultés rencontrées.*  
-*我们的期末报告，逐页呈现：机器人自我建模的相关研究、我们的机械臂如何学习自己的身体、拟合与运动规划背后的数学、我们的结果以及遇到的困难。*
+*Our final presentation · Notre présentation finale · 我们的期末报告*
 
 ## English
 
-*NTU Robotics, Fall 2026 final project, with Vincent, Victor, Iain, Harshil and Oliver.*
+Close your eyes and touch your nose. You don't think about it: your brain keeps a model of your own body and updates it all the time. 🤖
 
-Most robots are told exactly what they look like: link lengths, joint positions, motor gearing, all measured by hand and written into the code. If a part bends, slips or gets replaced, the robot keeps trusting a body it no longer has.
+Most robots don't have that. An engineer measures them, writes their dimensions into the code, and the robot trusts those numbers forever. If a part bends or gets replaced, it keeps believing in a body it no longer has.
 
-For our final project we asked a simple question: **can a robot work out its own body by itself, just by moving and watching?**
+For our final project in the NTU Robotics course, with Vincent, Victor, Iain, Harshil and Oliver, we wanted to see if a robot could do what we do without thinking: **find out what its own body looks like, alone, just by moving and watching itself.**
 
-### What we built
+**A LEGO arm that knows nothing**
 
-A LEGO Mindstorms EV3 arm, a webcam above the table, and one small ArUco marker on each link. All the computing runs on a laptop that talks to the EV3 brick.
+We chose a LEGO Mindstorms arm on purpose. It can be rebuilt in minutes, so its body really changes. And it is imprecise: between a motor and the link it drives there can be 17 to 19 degrees of play. The motor thinks the arm is in one place, the arm is somewhere else.
 
-The arm starts knowing nothing about its shape. It does not even know which motor moves which link.
+At the start we tell it nothing. Not how many joints it has, not their order, not how long its links are. A camera above the table and one small marker on each link: that's all it has to discover itself.
 
-1. **It wiggles.** It moves each motor a little and watches which marker moves. That tells it how its motors and links are connected.
-2. **It explores.** It moves each joint through its range. Each marker traces a circle around its joint.
-3. **It fits.** Linear least squares finds the centre of each circle, which is the joint, and the length of each link. A second fit links motor angles to the real joint angles, play included. It needs no training data and no starting guess, only a few poses and some geometry.
-4. **It uses its body.** With this self-model, the arm computes the joint angles that reach a target. The camera then corrects the small errors left over.
+So it moves a little, watches which marker reacts, turns each joint as far as it can, and from the circles its markers draw, works out where its joints are and how long it is. No neural network, no training data: some geometry and least squares. About six minutes, and it has a model of itself.
 
-### Avoiding obstacles
+**What surprised me**
 
-When a box is put on the table, the camera finds it from two markers. The arm then imagines itself fatter than it really is: each link becomes a tube with a safety margin. An **A\*** search over joint angles keeps only the poses where no tube touches the box and finds a short path around it. While the arm moves, the camera keeps watching. If a link gets too close, the arm plans again, and if no safe path exists, it **refuses** instead of crashing.
+The moment I liked best was not when the arm reached a target. It was when we put a box in its way. The arm imagines itself a bit fatter than it is, looks for a path where no part of it touches the box, and goes round it. And when there is no safe path, **it refuses**. A robot that knows its limits is, to me, more impressive than a robot that just obeys.
 
-### Results
+Then the same code, unchanged, learned an arm with three joints instead of two. That is when I really understood the point of self-modelling: we didn't have to tell it anything new.
 
-- With two joints, the arm reached its targets within 0.1 to 1.5 cm.
-- The same code, unchanged, learned and controlled a three-joint arm. Most targets were within about 1.5 cm, and the arm correctly refused one target it could not reach safely.
-- Learning the whole body takes about six minutes, starting from nothing.
+**LEGO is not kind**
 
-### What was hard
+Not everything went well. The cables were too short, the links hid their own markers from the camera, the arm dragged on the table until we bought wheels, and with three joints it started to bend under its own weight. Most of our time went into making the system live with these flaws rather than removing them. In the end, the arm placed objects within about 1 cm of the target.
 
-LEGO is cheap and easy to change, but far from perfect:
+**What I keep from it**
 
-- The motors have 17 to 19 degrees of play between the motor and the link.
-- The cables were too short.
-- The links sometimes hid their own markers from the camera.
-- The arm dragged on the table until we added wheels.
-- With three joints, the weight started to bend the structure.
+A robot that knows its own body can notice when that body changes, and adapt without anyone coming to fix it. In a reactor, under rubble or on the Moon, nobody can come. Ours is small and made of LEGO, but the idea is the same.
 
-Most of our work went into making the system cope with these imperfections, not into avoiding them.
+And personally, it is the project where I felt the most clearly what I love: taking a simple question, almost a childish one, and turning it into something that moves on a table. 🚀
 
-### What I take away
-
-A robot that models itself can notice when it changes, after damage, wear or a new part, and adapt without a human recalibrating it. That matters for robots working far away, on other planets for example, and for prostheses or machines that wear over time. Our version is small and made of LEGO, but the idea behind it is the same: **a robot that knows its own body is a robot that can keep working when that body changes.**
-
-*Tools: Python, OpenCV (ArUco), NumPy, ev3dev, A\* path planning, least-squares fitting.*
+*Python · OpenCV · NumPy · ev3dev · A\**
 
 ---
 
 ## Français
 
-*Projet final du cours de robotique de la NTU, automne 2026, avec Vincent, Victor, Iain, Harshil et Oliver.*
+Fermez les yeux et touchez-vous le nez. Vous n'y pensez même pas : votre cerveau garde un modèle de votre corps et le met à jour en permanence. 🤖
 
-La plupart des robots savent exactement à quoi ils ressemblent parce qu'on le leur dit : longueur des segments, position des articulations, démultiplication des moteurs, tout est mesuré à la main et écrit dans le code. Si une pièce se tord, glisse ou est remplacée, le robot continue de se fier à un corps qu'il n'a plus.
+La plupart des robots n'ont pas ça. Un ingénieur les mesure, écrit leurs dimensions dans le code, et le robot fait confiance à ces chiffres pour toujours. Si une pièce se tord ou est remplacée, il continue de croire en un corps qu'il n'a plus.
 
-Pour notre projet final, nous avons posé une question simple : **un robot peut-il découvrir son propre corps tout seul, simplement en bougeant et en se regardant ?**
+Pour notre projet final du cours de robotique de la NTU, avec Vincent, Victor, Iain, Harshil et Oliver, on a voulu voir si un robot pouvait faire ce qu'on fait sans y penser : **découvrir à quoi ressemble son propre corps, seul, simplement en bougeant et en se regardant.**
 
-### Ce que nous avons construit
+**Un bras LEGO qui ne sait rien**
 
-Un bras LEGO Mindstorms EV3, une webcam au-dessus de la table et un petit marqueur ArUco sur chaque segment. Tous les calculs tournent sur un ordinateur portable qui pilote la brique EV3.
+On a choisi un bras LEGO Mindstorms exprès. Il se reconstruit en quelques minutes, donc son corps change vraiment. Et il est imprécis : entre un moteur et le segment qu'il entraîne, il peut y avoir 17 à 19 degrés de jeu. Le moteur croit que le bras est à un endroit, le bras est ailleurs.
 
-Au départ, le bras ne sait rien de sa forme. Il ne sait même pas quel moteur fait bouger quel segment.
+Au départ, on ne lui dit rien. Ni combien d'articulations il a, ni dans quel ordre, ni la longueur de ses segments. Une caméra au-dessus de la table et un petit marqueur sur chaque segment : c'est tout ce qu'il a pour se découvrir.
 
-1. **Il gigote.** Il fait bouger chaque moteur un peu et regarde quel marqueur bouge. Il en déduit comment ses moteurs et ses segments sont reliés.
-2. **Il explore.** Il fait parcourir à chaque articulation toute son amplitude. Chaque marqueur trace alors un cercle autour de son articulation.
-3. **Il ajuste.** Des moindres carrés linéaires trouvent le centre de chaque cercle, c'est-à-dire l'articulation, et la longueur de chaque segment. Un second ajustement relie les angles des moteurs aux vrais angles des articulations, jeu compris. Aucune donnée d'entraînement ni estimation de départ : quelques poses et un peu de géométrie suffisent.
-4. **Il se sert de son corps.** Avec ce modèle de lui-même, le bras calcule les angles qui lui permettent d'atteindre une cible. La caméra corrige ensuite les petites erreurs qui restent.
+Alors il bouge un peu, regarde quel marqueur réagit, tourne chaque articulation aussi loin qu'il peut, et à partir des cercles que tracent ses marqueurs, il déduit où sont ses articulations et quelle taille il fait. Pas de réseau de neurones, pas de données d'entraînement : de la géométrie et des moindres carrés. Environ six minutes, et il a un modèle de lui-même.
 
-### Éviter les obstacles
+**Ce qui m'a surpris**
 
-Quand on pose une boîte sur la table, la caméra la repère grâce à deux marqueurs. Le bras s'imagine alors plus gros qu'il ne l'est : chaque segment devient un tube avec une marge de sécurité. Une recherche **A\*** sur les angles des articulations ne garde que les poses où aucun tube ne touche la boîte, et trouve un chemin court pour la contourner. Pendant le mouvement, la caméra continue de surveiller. Si un segment s'approche trop, le bras replanifie, et s'il n'existe aucun chemin sûr, il **refuse** au lieu de percuter.
+Le moment que j'ai préféré, ce n'est pas quand le bras atteint une cible. C'est quand on a posé une boîte sur son chemin. Le bras s'imagine un peu plus gros qu'il ne l'est, cherche un chemin où aucune partie de lui ne touche la boîte, et la contourne. Et quand il n'existe aucun chemin sûr, **il refuse**. Un robot qui connaît ses limites, je trouve ça plus impressionnant qu'un robot qui obéit.
 
-### Résultats
+Ensuite, le même code, sans rien changer, a appris un bras à trois articulations au lieu de deux. C'est là que j'ai vraiment compris l'intérêt de l'auto-modélisation : on n'a rien eu à lui réexpliquer.
 
-- Avec deux articulations, le bras a atteint ses cibles à 0,1 à 1,5 cm près.
-- Le même code, sans aucune modification, a appris et piloté un bras à trois articulations. La plupart des cibles ont été atteintes à environ 1,5 cm près, et le bras a refusé à juste titre une cible qu'il ne pouvait pas atteindre en sécurité.
-- Apprendre tout son corps, en partant de rien, prend environ six minutes.
+**Le LEGO ne fait pas de cadeaux**
 
-### Ce qui a été difficile
+Tout ne s'est pas bien passé. Les câbles étaient trop courts, les segments cachaient leurs propres marqueurs à la caméra, le bras frottait sur la table jusqu'à ce qu'on achète des roues, et avec trois articulations il commençait à plier sous son propre poids. L'essentiel de notre temps a servi à faire vivre le système avec ces défauts plutôt qu'à les supprimer. Au final, le bras posait les objets à environ 1 cm de la cible.
 
-Le LEGO ne coûte pas cher et se modifie facilement, mais il est loin d'être parfait :
+**Ce que j'en retiens**
 
-- Les moteurs ont 17 à 19 degrés de jeu entre le moteur et le segment.
-- Les câbles étaient trop courts.
-- Les segments cachaient parfois leurs propres marqueurs à la caméra.
-- Le bras frottait sur la table jusqu'à ce qu'on ajoute des roues.
-- Avec trois articulations, le poids commençait à faire plier la structure.
+Un robot qui connaît son corps peut remarquer quand ce corps change, et s'adapter sans que personne ne vienne le réparer. Dans un réacteur, sous des décombres ou sur la Lune, personne ne peut venir. Le nôtre est petit et en LEGO, mais l'idée est la même.
 
-L'essentiel de notre travail a consisté à faire en sorte que le système s'accommode de ces imperfections, pas à les éviter.
+Et personnellement, c'est le projet où j'ai ressenti le plus clairement ce que j'aime : prendre une question simple, presque enfantine, et en faire quelque chose qui bouge sur une table. 🚀
 
-### Ce que j'en retiens
-
-Un robot qui se modélise lui-même peut remarquer qu'il a changé, après un choc, de l'usure ou une nouvelle pièce, et s'adapter sans qu'un humain doive le recalibrer. C'est essentiel pour les robots qui travaillent loin de nous, sur d'autres planètes par exemple, mais aussi pour les prothèses ou les machines qui s'usent avec le temps. Notre version est petite et en LEGO, mais l'idée est la même : **un robot qui connaît son propre corps est un robot qui peut continuer à fonctionner quand ce corps change.**
-
-*Outils : Python, OpenCV (ArUco), NumPy, ev3dev, planification de chemin A\*, ajustement par moindres carrés.*
+*Python · OpenCV · NumPy · ev3dev · A\**
 
 ---
 
 ## 中文
 
-*台大（NTU）机器人学课程 2026 年秋季期末项目，与 Vincent、Victor、Iain、Harshil 和 Oliver 共同完成。*
+闭上眼睛，摸一下你的鼻子。你根本不用想：你的大脑一直保存着一个关于自己身体的模型，并不断更新它。🤖
 
-大多数机器人的外形都是被“告知”的：连杆长度、关节位置、电机齿轮比，全部由人工测量后写进代码。一旦某个零件弯曲、打滑或被更换，机器人仍会继续相信一个已经不存在的身体。
+大多数机器人没有这种能力。工程师测量它们，把尺寸写进代码，机器人便永远相信这些数字。一旦某个零件弯曲或被更换，它仍会相信一个已经不存在的身体。
 
-在期末项目中，我们提出了一个简单的问题：**机器人能否仅靠运动和观察，自己弄清楚自己的身体？**
+在台大机器人学课程的期末项目中，我和 Vincent、Victor、Iain、Harshil、Oliver 想看看，机器人能否做到我们不假思索就能做到的事：**仅靠运动和观察自己，独自弄清楚自己的身体是什么样子。**
 
-### 我们做了什么
+**一只一无所知的 LEGO 机械臂**
 
-一只 LEGO Mindstorms EV3 机械臂、一台架在桌子上方的网络摄像头，以及每个连杆上一个小小的 ArUco 标记。所有计算都在一台笔记本电脑上运行，由它控制 EV3 主机。
+我们特意选择了 LEGO Mindstorms 机械臂。它几分钟就能重新搭建，所以它的身体是真的会改变的。而且它并不精确：电机和它驱动的连杆之间可能有 17 到 19 度的间隙。电机以为手臂在某个位置，手臂其实在别处。
 
-一开始，机械臂对自己的形状一无所知，甚至不知道哪个电机驱动哪个连杆。
+一开始，我们什么都不告诉它。不告诉它有几个关节、顺序如何、连杆多长。桌子上方一台摄像头，每个连杆上一个小标记：这就是它认识自己的全部工具。
 
-1. **它先晃动。** 每个电机轻轻转动一下，观察是哪个标记在动，由此得知电机与连杆之间的对应关系。
-2. **它去探索。** 让每个关节转过整个活动范围，每个标记都会绕着自己的关节画出一个圆。
-3. **它做拟合。** 用线性最小二乘法求出每个圆的圆心（也就是关节）以及每个连杆的长度。第二次拟合把电机角度与真实关节角度对应起来，连间隙也考虑在内。它不需要训练数据，也不需要初始猜测，只需要几个姿态和一些几何知识。
-4. **它运用自己的身体。** 有了这个自我模型，机械臂就能计算出到达目标所需的关节角度，再由摄像头修正剩下的小误差。
+于是它轻轻移动，观察哪个标记有反应，把每个关节转到极限，再根据标记画出的圆，推算出关节在哪里、自己有多长。没有神经网络，没有训练数据：只有几何和最小二乘法。大约六分钟，它就有了一个关于自己的模型。
 
-### 避开障碍物
+**让我惊喜的时刻**
 
-当桌上放了一个盒子，摄像头会通过两个标记找到它。接着，机械臂会把自己想象得比实际更“胖”：每个连杆都变成一根带安全余量的管子。在关节角度空间中进行 **A\*** 搜索，只保留没有任何管子碰到盒子的姿态，并找出一条绕过它的短路径。运动过程中，摄像头持续监控。如果某个连杆靠得太近，机械臂会重新规划；如果找不到安全路径，它会**拒绝执行**，而不是撞上去。
+我最喜欢的时刻，不是机械臂到达目标的那一刻，而是我们在它面前放了一个盒子的时候。机械臂把自己想象得比实际更“胖”一点，寻找一条身体任何部分都不会碰到盒子的路径，然后绕过去。而当找不到安全路径时，**它会拒绝**。在我看来，一个知道自己极限的机器人，比一个只会服从的机器人更令人佩服。
 
-### 结果
+后来，同一套代码，一行都没改，就学会了一只有三个关节而不是两个关节的机械臂。那一刻我才真正明白自我建模的意义：我们不需要再告诉它任何新东西。
 
-- 两个关节时，机械臂到达目标的误差在 0.1 到 1.5 厘米之间。
-- 同一套代码，不做任何修改，就学会并控制了一只三关节机械臂。大多数目标的误差约在 1.5 厘米以内，而且机械臂正确地拒绝了一个无法安全到达的目标。
-- 从零开始学习整个身体，大约需要六分钟。
+**LEGO 可不留情面**
 
-### 遇到的困难
+并不是一切都顺利。线缆太短，连杆挡住了自己的标记，机械臂在桌上拖行，直到我们买了轮子；到了三个关节时，它开始被自身的重量压弯。我们大部分时间都花在让系统与这些缺陷共存，而不是消除它们。最终，机械臂能把物体放到距离目标约 1 厘米的位置。
 
-LEGO 便宜、易于修改，但远非完美：
+**我的收获**
 
-- 电机与连杆之间有 17 到 19 度的间隙。
-- 线缆太短。
-- 连杆有时会挡住自己的标记，让摄像头看不到。
-- 在加装轮子之前，机械臂会在桌面上拖动。
-- 到了三个关节时，重量开始让结构弯曲。
+一个了解自己身体的机器人，能在身体改变时察觉到，并在无人维修的情况下自行适应。在核反应堆里、在废墟下、在月球上，没有人能赶来。我们的机器人很小，而且是用 LEGO 搭的，但理念是一样的。
 
-我们大部分的工作，都是让系统去适应这些不完美，而不是回避它们。
+对我个人来说，这是让我最清楚感受到自己热爱什么的项目：把一个简单、几乎有点孩子气的问题，变成桌子上真正会动的东西。🚀
 
-### 我的收获
-
-能够自我建模的机器人，可以在受损、磨损或更换零件后察觉自己的变化，并在无需人工重新校准的情况下自行适应。这对于在远方工作的机器人（例如在其他星球上）、对于假肢或会随时间磨损的机器都非常重要。我们的版本很小，而且是用 LEGO 搭的，但背后的理念是一样的：**一个了解自己身体的机器人，就是一个在身体改变后仍能继续工作的机器人。**
-
-*工具：Python、OpenCV（ArUco）、NumPy、ev3dev、A\* 路径规划、最小二乘拟合。*
+*Python · OpenCV · NumPy · ev3dev · A\**
 
 ---
 
-`#Robotics` `#SelfModelling` `#ComputerVision` `#LEGO` `#EV3` `#OpenCV` `#NTU`
+`#Robotics` `#SelfModelling` `#ComputerVision` `#LEGO` `#NTU`
